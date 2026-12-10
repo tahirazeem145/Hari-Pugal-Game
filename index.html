@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Hari vs Pugal: Subway Chaos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-shell">
+    <!-- Top HUD -->
+    <header class="hud-bar" aria-label="Game status">
+      <div class="hud-group">
+        <div class="hud-pill score-pill">
+          <span class="hud-label">SCORE</span>
+          <span id="scoreVal" class="hud-value">0</span>
+        </div>
+        <div class="hud-pill combo-pill">
+          <span class="hud-label">COMBO</span>
+          <span id="comboVal" class="hud-value">x1</span>
+        </div>
+        <div class="hud-pill lives-pill" aria-label="Lives remaining">
+          <span id="livesVal" class="hud-value">🌶️🌶️🌶️</span>
+        </div>
+      </div>
+
+      <div class="hud-group">
+        <div class="hud-pill chaos-pill">
+          <span class="hud-label">CHAOS</span>
+          <span id="chaosVal" class="hud-value">LVL 1</span>
+        </div>
+        <button id="musicBtn" class="icon-btn" type="button" aria-label="Toggle background music" title="Toggle Music">
+          <span aria-hidden="true">🎵</span>
+        </button>
+        <button id="muteBtn" class="icon-btn" type="button" aria-label="Mute all audio" title="Mute Audio">
+          <span aria-hidden="true">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Game Canvas -->
+    <main class="stage-wrap">
+      <canvas id="gameCanvas" aria-label="Hari Pugal Chaos Runner game canvas"></canvas>
+      <div id="subtitleBox" class="subtitle-toast hidden" aria-live="polite">Pugal Darling!</div>
+
+      <!-- Mobile / Touch Action Controls -->
+      <div id="touchControls" class="touch-controls" aria-label="Touch controls">
+        <button id="leftBtn" class="touch-btn" type="button">⬅ LEFT</button>
+        <button id="duckBtn" class="touch-btn" type="button">⬇ ROLL</button>
+        <button id="jumpBtn" class="touch-btn jump-btn" type="button">⬆ JUMP</button>
+        <button id="rightBtn" class="touch-btn" type="button">RIGHT ➡</button>
+      </div>
+    </main>
+
+    <!-- Start / Title Overlay -->
+    <section id="startOverlay" class="overlay" aria-labelledby="gameTitle">
+      <div class="modal-card">
+        <h1 id="gameTitle" class="comic-title">HARI vs PUGAL:<br>SUBWAY CHAOS</h1>
+        <p class="subtitle">Run as Hari — Escape Chaser Pugal!</p>
+        <div class="start-footer" style="margin-top: 1.2rem;">
+          <div class="high-score-tag">🏆 Best: <span id="bestScoreStart">0</span></div>
+          <button id="startBtn" class="primary-btn" type="button">START THE GAME</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game Over Overlay -->
+    <section id="gameOverOverlay" class="overlay hidden" aria-labelledby="gameOverTitle">
+      <div class="modal-card gameover-card">
+        <h2 id="gameOverTitle" class="comic-title">WIPEOUT!</h2>
+        <p id="demiseQuip" class="demise-quip">Defeated by a tactical flying slipper.</p>
+
+        <div class="score-summary">
+          <div class="stat-box">
+            <span class="stat-label">SCORE</span>
+            <span id="finalScore" class="stat-num">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">BEST</span>
+            <span id="bestScoreEnd" class="stat-num">0</span>
+          </div>
+        </div>
+
+        <div class="gameover-actions">
+          <button id="restartBtn" class="primary-btn" type="button">START THE GAME</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="audio.js"></script>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
